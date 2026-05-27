@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DurgaSuneetha B — D365 F&O Technical Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f18;
+    --surface: #13131e;
+    --surface2: #1a1a28;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8a96e;
+    --accent2: #e8c98e;
+    --accent-glow: rgba(200,169,110,0.15);
+    --text: #e8e6e0;
+    --text-muted: #8a8a9a;
+    --text-dim: #555568;
+    --white: #f5f3ee;
+    --font-display: 'Syne', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.9rem 4rem; }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.5rem 1.2rem;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #000; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    width: 340px;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .hero-stat {
+    margin-bottom: 1.8rem;
+  }
+  .hero-stat:last-child { margin-bottom: 0; }
+
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 3.5rem;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-left {}
+
+  .about-bio {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.85;
+    margin-bottom: 2rem;
+  }
+
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .detail-row {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .detail-key {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    min-width: 90px;
+  }
+  .detail-val {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .about-right {}
+
+  .strength-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  .strength-card {
+    background: var(--surface);
+    padding: 1.8rem;
+    transition: background 0.3s;
+  }
+  .strength-card:hover { background: var(--surface2); }
+  .strength-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .strength-title {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .strength-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {}
+
+  .exp-container {
+    position: relative;
+  }
+
+  .exp-line {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3.5rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .exp-item.visible { opacity: 1; transform: translateX(0); }
+
+  .exp-dot {
+    position: absolute;
+    left: -5px;
+    top: 8px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-org {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .exp-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    line-height: 1.75;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 2.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { background: var(--surface2); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    margin-bottom: 1.2rem;
+  }
+
+  .project-client-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.3);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-name {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .project-period {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    margin-bottom: 1.2rem;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-contributions {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .project-contributions li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .project-contributions li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .project-env {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .env-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills {}
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .skill-group {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .skill-group.visible { opacity: 1; transform: translateY(0); }
+
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .skill-item {}
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+  .skill-name {
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .skill-level {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .skill-bar {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 700px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .edu-card:hover { border-color: rgba(200,169,110,0.3); }
+
+  .edu-icon {
+    font-size: 2.5rem;
+    opacity: 0.6;
+  }
+  .edu-degree {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .edu-institution {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .edu-meta {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .edu-meta span {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+  }
+  .edu-grade {
+    color: var(--accent) !important;
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  #contact {}
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+  .contact-link-icon {
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  .contact-right {}
+
+  .contact-form-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+  }
+  .contact-form-note p {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+  }
+  .footer-tech {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  /* ── BACK TO TOP ── */
+  #back-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 50;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  #back-top.show { opacity: 1; transform: translateY(0); }
+  #back-top:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero-right { justify-content: flex-start; }
+    .hero-card { width: 100%; }
+
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+
+    .strength-cards { grid-template-columns: 1fr; }
+  }
+
+  /* ── CURSOR DOT ── */
+  .cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursor"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">DurgaSuneetha B.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="SunithaResume.pdf" class="nav-cta" download>↓ Resume</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">D365 F&O Technical Consultant</div>
+    <h1 class="hero-name">Durga<br><em>Suneetha B.</em></h1>
+    <div class="hero-title">MS Dynamics AX · LTI Mindtree · Hyderabad</div>
+    <p class="hero-desc">
+      ERP specialist with 4 years of hands-on experience designing, developing,
+      and deploying Microsoft Dynamics 365 Finance &amp; Operations solutions —
+      from core product engineering at Microsoft to town council housing platforms.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">↘ View Projects</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years of D365 F&O Experience</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Enterprise Projects Delivered</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">X++</div>
+        <div class="stat-label">Core Development Language</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">LTI</div>
+        <div class="stat-label">Mindtree · Jul 2022 – Present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="max-w">
+    <div class="section-tag">About</div>
+    <h2 class="section-title">Turning Business<br><em>Requirements into ERP Reality</em></h2>
+
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <p class="about-bio">
+          I'm a D365 F&O Technical Consultant at LTI Mindtree with a passion for building
+          clean, maintainable ERP solutions using X++ and the full Microsoft Dynamics ecosystem.
+          I've worked directly alongside Microsoft's core SE team — analysing product-level bugs,
+          proposing fixes, and contributing to future product releases used by customers worldwide.
+        </p>
+        <div class="about-details">
+          <div class="detail-row">
+            <span class="detail-key">Location</span>
+            <span class="detail-val">India</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Languages</span>
+            <span class="detail-val">English, Telugu</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Email</span>
+            <span class="detail-val">suneethabellapukonda2002@gmail.com</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Phone</span>
+            <span class="detail-val">(+91) 8919639684</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Availability</span>
+            <span class="detail-val">Open to opportunities</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal" style="transition-delay:0.15s">
+        <div class="strength-cards">
+          <div class="strength-card">
+            <div class="strength-icon">⚙️</div>
+            <div class="strength-title">Technical Depth</div>
+            <div class="strength-desc">AOT objects, X++ queries, SSRS reports, and batch jobs built from the ground up.</div>
+          </div>
+          <div class="strength-card">
+            <div class="strength-icon">🔍</div>
+            <div class="strength-title">Debugging & Analysis</div>
+            <div class="strength-desc">Expert-level troubleshooting with a track record of resolving product-level ERP bugs.</div>
+          </div>
+          <div class="strength-card">
+            <div class="strength-icon">🏗️</div>
+            <div class="strength-title">Full Dev Lifecycle</div>
+            <div class="strength-desc">From technical specification through testing, deployment, and post-go-live support.</div>
+          </div>
+          <div class="strength-card">
+            <div class="strength-icon">📐</div>
+            <div class="strength-title">Best Practices</div>
+            <div class="strength-desc">Strict adherence to Microsoft development standards and OOP coding principles.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="max-w">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">Professional<br><em>Journey</em></h2>
+
+    <div class="exp-container">
+      <div class="exp-line"></div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-period">Jul 2022 — Present</div>
+        <div class="exp-role">Technical Consultant — MS Dynamics AX</div>
+        <div class="exp-org">LTI Mindtree · Hyderabad, India</div>
+        <p class="exp-desc">
+          Delivered end-to-end D365 F&O technical solutions across two major enterprise projects —
+          one in direct collaboration with Microsoft's core engineering team and one serving a Singapore
+          government client. Responsibilities span requirement analysis, X++ development, SSRS reporting,
+          data migration, and multi-environment deployments via LCS.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="max-w">
+    <div class="section-tag">Projects</div>
+    <h2 class="section-title">Key<br><em>Engagements</em></h2>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card reveal">
+        <div class="project-num">01 / Current</div>
+        <div class="project-client-badge">SGT Town Council · Singapore</div>
+        <div class="project-name">Town Council Housing Platform</div>
+        <div class="project-period">January 2025 — Present · Technical Consultant</div>
+        <p class="project-desc">
+          A comprehensive housing management solution on D365 F&O handling property rent cycles,
+          tenant notices, payment processing, penalty workflows, and related council operations
+          for Singapore government housing estates.
+        </p>
+        <ul class="project-contributions">
+          <li>Developed change requests and enhancements aligned to council requirements</li>
+          <li>Built SSRS reports and scheduled batch jobs for automated processing</li>
+          <li>Configured database logging and resolved client-reported defects</li>
+          <li>Executed data imports via Data Entities; managed go-live and post go-live support</li>
+          <li>Performed unit testing on in-scope scenarios and delivered defect fixes</li>
+        </ul>
+        <div class="project-env">
+          <span class="env-tag">Visual Studio 2022</span>
+          <span class="env-tag">MS SQL Server</span>
+          <span class="env-tag">X++</span>
+          <span class="env-tag">LCS</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal" style="transition-delay:0.15s">
+        <div class="project-num">02 / Prior</div>
+        <div class="project-client-badge">Microsoft · Core SE Team</div>
+        <div class="project-name">MS D365 F&O Product Support</div>
+        <div class="project-period">July 2022 — December 2024 · System Analyst</div>
+        <p class="project-desc">
+          Worked alongside Microsoft's core engineering team to resolve product-level technical
+          bugs across Finance modules (AP, AR, GL, Credit &amp; Collections). Solutions were
+          reviewed and shipped in future D365 F&O product versions.
+        </p>
+        <ul class="project-contributions">
+          <li>Analysed and designed technical solutions at the SYP application layer</li>
+          <li>Prepared technical specifications and delivered quality fixes on schedule</li>
+          <li>Customised Tables, Views, Forms, EDTs, Enums, AOT Queries, and X++ logic</li>
+          <li>Discussed bug severity and impact directly with Microsoft core teams</li>
+          <li>Authored unit test cases to prevent future regressions in the product</li>
+          <li>Documented all customisations and suggested workarounds for by-design issues</li>
+        </ul>
+        <div class="project-env">
+          <span class="env-tag">Visual Studio 2019</span>
+          <span class="env-tag">MS SQL Server</span>
+          <span class="env-tag">X++</span>
+          <span class="env-tag">D365 F&O</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="max-w">
+    <div class="section-tag">Skills</div>
+    <h2 class="section-title">Technical<br><em>Expertise</em></h2>
+
+    <div class="skills-layout">
+      <div class="skill-group">
+        <div class="skill-group-title">Core D365 F&O Development</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">X++ / MorphX IDE</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">AOT Objects (Tables, Forms, Classes)</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">SSRS Report Development</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Batch Jobs & Workflows</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Data Entities & Excel Import/Export</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group" style="transition-delay:0.1s">
+        <div class="skill-group-title">Platform & DevOps</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">LCS (Lifecycle Services)</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Microsoft SQL Server</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Visual Studio (2019/2022)</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Code Check-in & Multi-Env Deployment</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="76"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span class="skill-name">Database Logging & Configuration</span><span class="skill-level">Proficient</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group" style="transition-delay:0.2s">
+        <div class="skill-group-title">D365 F&O Modules</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Accounts Payable (AP)</span>
+          <span class="skill-tag">Accounts Receivable (AR)</span>
+          <span class="skill-tag">General Ledger (GL)</span>
+          <span class="skill-tag">Credit & Collections</span>
+          <span class="skill-tag">Housing / Property Mgmt</span>
+          <span class="skill-tag">Payment Processing</span>
+        </div>
+      </div>
+
+      <div class="skill-group" style="transition-delay:0.3s">
+        <div class="skill-group-title">Professional Competencies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OOP Concepts</span>
+          <span class="skill-tag">Technical Specification Writing</span>
+          <span class="skill-tag">Unit Testing</span>
+          <span class="skill-tag">Debugging & Root Cause Analysis</span>
+          <span class="skill-tag">Client Communication</span>
+          <span class="skill-tag">Go-Live Support</span>
+          <span class="skill-tag">Regression Prevention</span>
+          <span class="skill-tag">Query Optimisation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="max-w">
+    <div class="section-tag">Education</div>
+    <h2 class="section-title">Academic<br><em>Background</em></h2>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Science (B.Sc)</div>
+        <div class="edu-institution">S.K.S.D. Mahila Kalasala</div>
+        <div class="edu-meta">
+          <span>2019 – 2022</span>
+          <span class="edu-grade">85% · Distinction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's<br><em>Connect</em></h2>
+
+    <div class="contact-layout">
+      <div class="contact-left reveal">
+        <p class="contact-intro">
+          I'm open to discussing D365 F&O consulting engagements, new ERP projects,
+          or technical collaborations. Reach out via email or phone — I'm always
+          interested in meaningful opportunities.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:suneethabellapukonda2002@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            suneethabellapukonda2002@gmail.com
+          </a>
+          <a href="tel:+918919639684" class="contact-link">
+            <span class="contact-link-icon">☎</span>
+            (+91) 8919639684
+          </a>
+          <a href="SunithaResume.pdf" class="contact-link" download>
+            <span class="contact-link-icon">↓</span>
+            Download Resume (PDF)
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-right reveal" style="transition-delay:0.2s">
+        <div class="contact-form-note">
+          <p>"Eager to take on new challenges in the Microsoft Dynamics ecosystem — from product engineering to enterprise deployments."</p>
+          <a href="mailto:suneethabellapukonda2002@gmail.com" class="btn-primary" style="display:inline-flex">Send an Email →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DurgaSuneetha B.</div>
+  <div class="footer-copy">© 2025 DurgaSuneetha B. · All rights reserved.</div>
+  <div class="footer-tech">D365 F&O Technical Consultant · LTI Mindtree</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+  // ── Cursor dot
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 3 + 'px';
+    cursor.style.top = e.clientY - 3 + 'px';
+  });
+
+  // ── Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // ── Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .exp-item, .skill-group').forEach(el => observer.observe(el));
+
+  // Also observe skill sections for bar animation
+  document.querySelectorAll('.skill-group').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
